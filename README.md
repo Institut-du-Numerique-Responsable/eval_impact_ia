@@ -2,13 +2,13 @@
 
 [![Licence CC0 1.0](https://img.shields.io/badge/licence-CC0_1.0-6a9955?style=flat-square)](LICENSE)
 [![60 références](https://img.shields.io/badge/références-60_publications-2c6e9b?style=flat-square)](#a-références-documentaires)
-[![91 ressources](https://img.shields.io/badge/ressources-91_ressources-2c6e9b?style=flat-square)](#b-ressources-logicielles)
+[![92 ressources](https://img.shields.io/badge/ressources-92_ressources-2c6e9b?style=flat-square)](#b-ressources-logicielles)
 [![Indicateurs CO2e kWh eau ADPe](https://img.shields.io/badge/indicateurs-gCO₂e_·_kWh_·_eau_·_ADPe-4c8c4a?style=flat-square)](#c-proposition-de-méthodologie)
 [![Dernière mise à jour](https://img.shields.io/github/last-commit/Institut-du-Numerique-Responsable/eval_impact_ia?style=flat-square&label=mise%20à%20jour&color=888888)](https://github.com/Institut-du-Numerique-Responsable/eval_impact_ia/commits/main)
 [![Institut du Numérique Responsable](https://img.shields.io/badge/Institut%20du%20Numérique%20Responsable-0055a4?style=flat-square&logo=organization&logoColor=white)](https://institutnr.org)
 [![Maintenu par INR](https://img.shields.io/badge/maintenu%20par-INR-0055a4?style=flat-square&logo=organization)](https://institutnr.org)
 
-> **En bref** : 60 références documentaires et 91 ressources (66 logicielles, 25 pages EcoInfo) pour calculer l'impact environnemental de l'IA en carbone, énergie, eau et ressources abiotiques (ADPe). Vous y trouverez une proposition de méthode et des outils comme CodeCarbon, EcoLogits, Scaphandre et perf-sentinel.
+> **En bref** : 60 références documentaires et 92 ressources (67 logicielles, 25 pages EcoInfo) pour calculer l'impact environnemental de l'IA en carbone, énergie, eau et ressources abiotiques (ADPe). Vous y trouverez une proposition de méthode et des outils comme CodeCarbon, EcoLogits, Scaphandre et perf-sentinel.
 
 ## À propos du projet
 
@@ -57,7 +57,7 @@ Quatre indicateurs : carbone (gCO₂e), énergie (kWh), eau (L), ressources
 abiotiques (gSbe).
 
 - [A. Références documentaires](#a-références-documentaires) : 60 références, surtout HAL et arXiv. La méthode, les ordres de grandeur, le cadrage.
-- [B. Ressources logicielles](#b-ressources-logicielles) : 66 ressources logicielles, surtout des dépôts GitHub et GitLab, et 25 pages EcoInfo.
+- [B. Ressources logicielles](#b-ressources-logicielles) : 67 ressources logicielles, surtout des dépôts GitHub et GitLab, et 25 pages EcoInfo.
 - [C. Proposition de méthodologie](#c-proposition-de-méthodologie) : synthèse de calcul et sept points de vigilance.
 - [SOURCES.md](SOURCES.md) : les sources analysées, la méthode de tri et les exclusions.
 - [D. Où chercher d'autres sources](#d-où-chercher-dautres-sources) :

@@ -12,7 +12,7 @@ Disallow: /scripts/
 # Métadonnées pour les agents IA
 Name: eval_impact_ia
 Title: Calculateur d'impact environnemental de l'IA générative
-Description: Base de 60 références documentaires et 91 ressources (66 logicielles, 25 pages EcoInfo) pour calculer l'impact environnemental de l'IA (carbone, énergie, eau, ADPe). Méthodologie ACV complète pour les LLM.
+Description: Base de 60 références documentaires et 92 ressources (67 logicielles, 25 pages EcoInfo) pour calculer l'impact environnemental de l'IA (carbone, énergie, eau, ADPe). Méthodologie ACV complète pour les LLM.
 Maintainer: Institut du Numérique Responsable
 Organization: Institut du Numérique Responsable
 Organization-URL: https://institutnr.org
@@ -52,7 +52,7 @@ Keywords:
 # Structure du dépôt
 Sections:
   - A. Références documentaires (60 références : HAL, arXiv, revues, rapports)
-  - B. Ressources logicielles (66 ressources logicielles et 25 pages EcoInfo)
+  - B. Ressources logicielles (67 ressources logicielles et 25 pages EcoInfo)
   - C. Proposition de méthodologie (synthèse de calcul)
   - D. Où chercher d'autres sources (laboratoires, portails, rapports)
   - SOURCES.md (liste des sources analysées)

@@ -39,7 +39,7 @@ Vous avez repéré une **erreur**, une **coquille**, ou une **amélioration** à
 git commit -m "Ajoute [outils/ecologits] dans B.1 - détection automatique manquante
 
 - Ajout de mlco2/ecologits dans la section B.1
-- Mise à jour du compte des ressources (91 → 92)
+- Mise à jour du compte des ressources (92 → 93)
 - Vérification du lien (200 OK)"
 ```
 
