@@ -8,40 +8,21 @@
 [![Institut du Numérique Responsable](https://img.shields.io/badge/Institut%20du%20Numérique%20Responsable-0055a4?style=flat-square&logo=organization&logoColor=white)](https://institutnr.org)
 [![Maintenu par INR](https://img.shields.io/badge/maintenu%20par-INR-0055a4?style=flat-square&logo=organization)](https://institutnr.org)
 
-> **TL;DR** : Ce dépôt rassemble **60 références documentaires** (HAL, arXiv, revues, rapports) et **91 ressources** (66 logicielles, 25 pages EcoInfo) pour calculer l'impact environnemental de l'IA (carbone, énergie, eau, ADPe). Méthodologie ACV complète pour les LLM, avec des outils comme CodeCarbon, EcoLogits, Scaphandre et perf-sentinel.
+> **En bref** : 60 références documentaires et 91 ressources (66 logicielles, 25 pages EcoInfo) pour calculer l'impact environnemental de l'IA en carbone, énergie, eau et ressources abiotiques (ADPe). Vous y trouverez une proposition de méthode et des outils comme CodeCarbon, EcoLogits, Scaphandre et perf-sentinel.
 
 ## À propos du projet
 
-**eval_impact_ia** est une **base de connaissances open source** développée et maintenue par **[l'Institut du Numérique Responsable](https://institutnr.org)** (INR). Ce projet a pour objectif de **centraliser, organiser et diffuser** les ressources nécessaires à la **mesure et réduction de l'impact environnemental de l'IA générative**.
+L'[Institut du Numérique Responsable](https://institutnr.org) (INR), organisation française engagée pour un numérique écoconçu et sobre, développe et maintient **eval_impact_ia**. Nous y classons les publications et les outils selon leur rôle dans un calculateur : méthode, mesure, estimation, normalisation.
 
-### 🎯 Objectifs du projet
+Le périmètre couvre l'entraînement et l'inférence des modèles, la fabrication du matériel et le refroidissement des datacenters. [SOURCES.md](SOURCES.md) détaille les sources que nous avons balayées et celles que nous avons écartées.
 
-- **Rassembler** : **60 références documentaires** (HAL, arXiv, revues à comité de lecture, rapports) et **91 ressources** : 66 ressources logicielles (GitHub, GitLab, Hugging Face) et 25 pages EcoInfo (CNRS), sur le calcul de l'impact environnemental de l'IA.
-- **Structurer** : Classer les ressources par rôle dans un calculateur (méthode, mesure, estimation, normalisation) pour faciliter leur adoption.
-- **Documenter** : Fournir une méthodologie claire, des exemples d'usage, et une transparence totale sur les sources.
-- **Collaborer** : Créer un référentiel commun pour la communauté francophone et internationale travaillant sur l'IA durable.
+L'INR vérifie les liens, met le dépôt à jour chaque mois et anime la communauté francophone et internationale autour du sujet. Pour proposer une ressource, suivez [CONTRIBUTING.md](CONTRIBUTING.md).
 
-### 🏢 Porté par l'Institut du Numérique Responsable
-
-L'[**INR**](https://institutnr.org) est une organisation française engagée pour un **numérique éco-conçu et sobre**. Son rôle dans ce projet :
-
-- **Garantir la qualité** des ressources référencées (validation des sources, vérification des liens).
-- **Maintenir l'actualité** du dépôt (veille régulière, mises à jour mensuelles).
-- **Animer la communauté** autour des enjeux d'impact environnemental de l'IA.
-
-📧 **Contact** : [contact@institutnr.org](mailto:contact@institutnr.org) | 🐦 [@INR_Numerique](https://twitter.com/INR_Numerique)
-
-## Pourquoi ce dépôt ?
-
-L'IA générative a un **impact environnemental mal mesuré** : entraînement, inférence, fabrication du matériel, refroidissement des datacenters. Ce projet apporte :
-
-- **La méthode** : une synthèse de calcul pour 4 indicateurs (gCO₂e, kWh, L, gSbe) issue de 60 références documentaires.
-- **Les outils** : 66 ressources logicielles pour mesurer, estimer, normaliser.
-- **La transparence** : chaque référence et ressource est sourcée, datée, et classée par rôle dans le calculateur.
+Contact : [contact@institutnr.org](mailto:contact@institutnr.org) | [@INR_Numerique](https://twitter.com/INR_Numerique)
 
 ---
 
-## 🎯 Cas d'usage
+## Cas d'usage
 
 ### Pour les chercheurs
 - **Trouver des publications** sur l'ACV des LLM → [Section A.1](#a1-acv-complète-dun-modèle--méthodes-de-référence)
@@ -70,15 +51,15 @@ L'IA générative a un **impact environnemental mal mesuré** : entraînement, i
 
 ---
 
-Construire un calculateur d'impact environnemental de l'IA demande deux choses :
-une méthode et des briques de code. Cette page rassemble les deux, pour quatre
-indicateurs : carbone (gCO₂e), énergie (kWh), eau (L), ressources abiotiques
-(gSbe).
+## Sommaire
+
+Quatre indicateurs : carbone (gCO₂e), énergie (kWh), eau (L), ressources
+abiotiques (gSbe).
 
 - [A. Références documentaires](#a-références-documentaires) : 60 références, surtout HAL et arXiv. La méthode, les ordres de grandeur, le cadrage.
-- [B. Ressources logicielles](#b-ressources-logicielles) : 66 ressources logicielles, surtout des dépôts GitHub et GitLab, et 25 pages EcoInfo. Les briques réutilisables.
+- [B. Ressources logicielles](#b-ressources-logicielles) : 66 ressources logicielles, surtout des dépôts GitHub et GitLab, et 25 pages EcoInfo.
 - [C. Proposition de méthodologie](#c-proposition-de-méthodologie) : synthèse de calcul et sept points de vigilance.
-- [SOURCES.md](SOURCES.md) : **la liste des sources analysées** — ce qui a été balayé, comment, et ce qui a été écarté.
+- [SOURCES.md](SOURCES.md) : les sources analysées, la méthode de tri et les exclusions.
 - [D. Où chercher d'autres sources](#d-où-chercher-dautres-sources) :
   - [D.1 Rapports annuels](#d1-rapports-de-référence-mis-à-jour-chaque-année) ·
   - [D.2 Laboratoires](#d2-laboratoires-qui-publient-régulièrement) ·
@@ -193,8 +174,8 @@ confondus.
 
 | Ressource | Plateforme | Apport |
 |---|---|---|
-| [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | GitHub | Émissions d'un calcul Python, entraînement comme inférence : kWh mesurés (RAPL/NVML) × intensité carbone régionale. Décorateur, sortie CSV, dashboard. La brique que tout le monde utilise. |
-| [mlco2/ecologits](https://github.com/mlco2/ecologits) | GitHub | **Impact d'un appel API LLM** sans accès à la machine : énergie, GWP, ADPe estimés depuis les tokens et la taille du modèle. Votre seule option quand vous ne mesurez pas. |
+| [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | GitHub | Émissions d'un calcul Python, entraînement comme inférence : kWh mesurés (RAPL/NVML) × intensité carbone régionale. Décorateur, sortie CSV, dashboard. |
+| [mlco2/ecologits](https://github.com/mlco2/ecologits) | GitHub | **Impact d'un appel API LLM** sans accès à la machine : énergie, GWP, ADPe estimés depuis les tokens et la taille du modèle. À utiliser quand vous n'avez pas accès au matériel. |
 | [saintslab/carbontracker](https://github.com/saintslab/carbontracker) | GitHub | Mesure **et prédit** l'énergie et le carbone d'un entraînement, par extrapolation dès les premières epochs. |
 | [ml-energy/zeus](https://github.com/ml-energy/zeus) | GitHub | Mesure **et optimise** l'énergie des applications d'IA (arbitrage énergie/temps via DVFS GPU). |
 | [Breakend/experiment-impact-tracker](https://github.com/Breakend/experiment-impact-tracker) | GitHub | Traçage d'expériences ML, avec génération d'un paragraphe d'impact pour publication. |
