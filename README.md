@@ -1,14 +1,14 @@
 # base de ressources & de documents pour un calculateur d'impact environnemental de l'IA
 
 [![Licence CC0 1.0](https://img.shields.io/badge/licence-CC0_1.0-6a9955?style=flat-square)](LICENSE)
-[![79 références](https://img.shields.io/badge/références-79_publications-2c6e9b?style=flat-square)](#a-références-documentaires)
-[![87 ressources](https://img.shields.io/badge/ressources-87_ressources-2c6e9b?style=flat-square)](#b-ressources-logicielles)
+[![60 références](https://img.shields.io/badge/références-60_publications-2c6e9b?style=flat-square)](#a-références-documentaires)
+[![91 ressources](https://img.shields.io/badge/ressources-91_ressources-2c6e9b?style=flat-square)](#b-ressources-logicielles)
 [![Indicateurs CO2e kWh eau ADPe](https://img.shields.io/badge/indicateurs-gCO₂e_·_kWh_·_eau_·_ADPe-4c8c4a?style=flat-square)](#c-proposition-de-méthodologie)
 [![Dernière mise à jour](https://img.shields.io/github/last-commit/Institut-du-Numerique-Responsable/eval_impact_ia?style=flat-square&label=mise%20à%20jour&color=888888)](https://github.com/Institut-du-Numerique-Responsable/eval_impact_ia/commits/main)
 [![Institut du Numérique Responsable](https://img.shields.io/badge/Institut%20du%20Numérique%20Responsable-0055a4?style=flat-square&logo=organization&logoColor=white)](https://institutnr.org)
 [![Maintenu par INR](https://img.shields.io/badge/maintenu%20par-INR-0055a4?style=flat-square&logo=organization)](https://institutnr.org)
 
-> **TL;DR** : Ce dépôt rassemble **79 publications** (HAL/arXiv/revues) et **87 outils open source** pour calculer l'impact environnemental de l'IA (carbone, énergie, eau, ADPe). Méthodologie ACV complète pour les LLM, avec des outils comme CodeCarbon, EcoLogits, Scaphandre et perf-sentinel.
+> **TL;DR** : Ce dépôt rassemble **60 références documentaires** (HAL, arXiv, revues, rapports) et **91 ressources** (66 logicielles, 25 pages EcoInfo) pour calculer l'impact environnemental de l'IA (carbone, énergie, eau, ADPe). Méthodologie ACV complète pour les LLM, avec des outils comme CodeCarbon, EcoLogits, Scaphandre et perf-sentinel.
 
 ## À propos du projet
 
@@ -16,7 +16,7 @@
 
 ### 🎯 Objectifs du projet
 
-- **Rassembler** : **79 publications scientifiques** (HAL, arXiv, revues à comité de lecture) et **87 outils logiciels open source** (GitHub, GitLab, Hugging Face) sur le calcul de l'impact environnemental de l'IA.
+- **Rassembler** : **60 références documentaires** (HAL, arXiv, revues à comité de lecture, rapports) et **91 ressources** : 66 ressources logicielles (GitHub, GitLab, Hugging Face) et 25 pages EcoInfo (CNRS), sur le calcul de l'impact environnemental de l'IA.
 - **Structurer** : Classer les ressources par rôle dans un calculateur (méthode, mesure, estimation, normalisation) pour faciliter leur adoption.
 - **Documenter** : Fournir une méthodologie claire, des exemples d'usage, et une transparence totale sur les sources.
 - **Collaborer** : Créer un référentiel commun pour la communauté francophone et internationale travaillant sur l'IA durable.
@@ -35,8 +35,8 @@ L'[**INR**](https://institutnr.org) est une organisation française engagée pou
 
 L'IA générative a un **impact environnemental mal mesuré** : entraînement, inférence, fabrication du matériel, refroidissement des datacenters. Ce projet apporte :
 
-- **La méthode** : une synthèse de calcul pour 4 indicateurs (gCO₂e, kWh, L, gSbe) issue de 79 publications scientifiques.
-- **Les outils** : 87 briques de code open source pour mesurer, estimer, normaliser.
+- **La méthode** : une synthèse de calcul pour 4 indicateurs (gCO₂e, kWh, L, gSbe) issue de 60 références documentaires.
+- **Les outils** : 66 ressources logicielles pour mesurer, estimer, normaliser.
 - **La transparence** : chaque référence et ressource est sourcée, datée, et classée par rôle dans le calculateur.
 
 ---
@@ -44,9 +44,9 @@ L'IA générative a un **impact environnemental mal mesuré** : entraînement, i
 ## 🎯 Cas d'usage
 
 ### Pour les chercheurs
-- **Trouver des publications** sur l'ACV des LLM → [Section A.1](#a1-acv-complète-dun-modèle)
-- **Comparer des méthodologies** → [Section A.2](#a2-énergie-dentraînement-et-dinférence)
-- **Étudier l'infrastructure** → [Section A.3](#a3-infrastructure-datacenter-hpc-stockage)
+- **Trouver des publications** sur l'ACV des LLM → [Section A.1](#a1-acv-complète-dun-modèle--méthodes-de-référence)
+- **Comparer des méthodologies** → [Section A.2](#a2-énergie-dentraînement-et-dinférence--les-modèles-prédictifs)
+- **Étudier l'infrastructure** → [Section A.3](#a3-infrastructure--datacenter-hpc-stockage)
 - **Analyser les politiques publiques** → [Section A.4](#a4-cadrage-politiques-publiques-effet-rebond)
 - **Citer des sources vérifiées** → [SOURCES.md](SOURCES.md)
 
@@ -54,7 +54,7 @@ L'IA générative a un **impact environnemental mal mesuré** : entraînement, i
 - **Mesurer l'impact d'un modèle** → [Section B.1](#b1-estimer-limpact-dun-modèle-dia)
 - **Mesurer la consommation électrique** → [Section B.2](#b2-mesurer-la-consommation-électrique)
 - **Estimer les impacts de fabrication** → [Section B.3](#b3-estimer-les-impacts-de-fabrication-acv-matérielle)
-- **Convertir en carbone** → [Section B.4](#b4-convertir-en-carbone-intensité-électrique-et-cloud)
+- **Convertir en carbone** → [Section B.4](#b4-convertir-en-carbone--intensité-électrique-et-cloud)
 - **Normaliser le calcul** → [Section B.5](#b5-normaliser-le-calcul)
 - **Intégrer à la CI/CD** → [Section B.6](#b6-intégrer-à-la-cicd-et-à-lordonnancement)
 - **Mesurer côté service numérique** → [Section B.7](#b7-mesurer-côté-service-numérique)
@@ -75,8 +75,8 @@ une méthode et des briques de code. Cette page rassemble les deux, pour quatre
 indicateurs : carbone (gCO₂e), énergie (kWh), eau (L), ressources abiotiques
 (gSbe).
 
-- [A. Références documentaires](#a-références-documentaires) : 79 publications HAL et arXiv. La méthode, les ordres de grandeur, le cadrage.
-- [B. Ressources logicielles](#b-ressources-logicielles) : 87 dépôts GitHub/GitLab/Hugging Face. Les briques réutilisables.
+- [A. Références documentaires](#a-références-documentaires) : 60 références, surtout HAL et arXiv. La méthode, les ordres de grandeur, le cadrage.
+- [B. Ressources logicielles](#b-ressources-logicielles) : 66 ressources logicielles, surtout des dépôts GitHub et GitLab, et 25 pages EcoInfo. Les briques réutilisables.
 - [C. Proposition de méthodologie](#c-proposition-de-méthodologie) : synthèse de calcul et sept points de vigilance.
 - [SOURCES.md](SOURCES.md) : **la liste des sources analysées** — ce qui a été balayé, comment, et ce qui a été écarté.
 - [D. Où chercher d'autres sources](#d-où-chercher-dautres-sources) :
@@ -124,14 +124,13 @@ francophone, arXiv pour le reste.
 | [Adaptive Inference for Cost-Efficient Deep Neural Networks](https://hal.science/tel-05504891v2) | 2026 | Thèse | Inférence adaptative : moduler le coût selon la difficulté de l'entrée. |
 | [A Testbed Framework for Estimating the Environmental Impact of Agentic AI Workflows in HPC](https://hal.science/hal-05594455v1) | 2026 | Communication | Traite les **workflows agentiques** : plusieurs appels chaînés, coût cumulé. |
 | [Heuristique, CSP ou LLM ? Étude comparative du coût énergétique du placement de services](https://hal.science/hal-05713191v1) | 2026 | Communication | Compare le coût énergétique de l'IA à celui d'une alternative algorithmique classique. |
-| [Évaluation des impacts environnementaux et sociétaux de l'IA générative](https://inria.hal.science/hal-04346102v2) | 2025 | Rapport | Analyse Inria des impacts environnementaux et sociétaux de l'IA générative. |
-| [Contribution à l'évaluation de l'impact environnemental des modèles de langage](https://theses.hal.science/tel-05369950) | 2025 | Thèse | Travail doctoral sur l'évaluation des impacts des modèles de langage. |
+| [Estimating the environmental impact of Generative-AI services using an LCA-based methodology](https://inria.hal.science/hal-04346102v2) | 2024 | Communication | ACV de bout en bout d'un service de génération d'images (Stable Diffusion), terminaux et réseau compris. Sépare impacts de fabrication et d'usage. |
+| [Empirical Evaluation of the Energy Impact of Large Language Models for Code Generation and Optimization](https://theses.hal.science/tel-05369950) | 2025 | Thèse | Mesure l'énergie des assistants de code et montre qu'optimiser du code par LLM n'est rentable que s'il est exécuté assez souvent. |
 | [The Carbon Cost of Intelligence: A Domain-Specific Framework for Measuring AI Energy and Emissions](https://doi.org/10.3390/en19030642) | 2026 | Article (Energies) | Segmente l'empreinte par type de charge de travail, avec des mesures empiriques sur GPT-4. Utile pour raisonner par usage plutôt que par modèle. |
 | [Llama 2: Open Foundation and Fine-Tuned Chat Models](https://arxiv.org/abs/2307.09288) | 2023 | Rapport technique | Un des rares rapports de modèle à documenter matériel, durée de pré-entraînement et estimation carbone. Le niveau de transparence à exiger. |
 | [From Words to Watts: Benchmarking the Energy Costs of Large Language Model Inference](https://arxiv.org/abs/2310.03003) | 2023 | Préprint | Le MIT Lincoln Laboratory mesure l'énergie d'inférence des LLM sur supercalculateur, par taille de modèle et par configuration. |
 | [Power Hungry Processing: Watts Driving the Cost of AI Deployment?](https://arxiv.org/abs/2311.16863) | 2023 | Préprint | Hugging Face compare l'énergie d'inférence selon la tâche : la génération d'image coûte des ordres de grandeur de plus que la classification. |
 | [Great Power, Great Responsibility: Recommendations for Reducing Energy for Training Language Models](https://arxiv.org/abs/2205.09646) | 2022 | Préprint | Le MIT chiffre les gains du bridage de puissance des GPU et de l'arrêt anticipé d'entraînement. |
-| [Sustainable AI: Balancing Innovation and Environmental Impact](https://arxiv.org/abs/2506.10989) | 2025 | Préprint | Analyse des enjeux de durabilité de l'IA générative et des trade-offs entre innovation et impact environnemental. |
 | [Carbon Emissions and Large Neural Network Training](https://arxiv.org/abs/2104.10350) | 2021 | Préprint | Google et Berkeley posent les facteurs qui font varier l'empreinte d'un facteur 100 : modèle, matériel, datacenter, mix électrique. |
 | [Carbontracker: Tracking and Predicting the Carbon Footprint of Training Deep Learning Models](https://arxiv.org/abs/2007.03051) | 2020 | Préprint | L'Université de Copenhague décrit la méthode de prédiction implémentée dans `carbontracker` (partie B.1). |
 | [Quantifying the Carbon Emissions of Machine Learning](https://arxiv.org/abs/1910.09700) | 2019 | Préprint | L'article fondateur du calculateur ML CO2 Impact (partie B.1). La formule minimale, à connaître avant de la complexifier. |
@@ -334,14 +333,33 @@ Ressources issues du site [EcoInfo](https://ecoinfo.cnrs.fr/), le réseau franç
 
 Synthèse de calcul tirée des parties A et B.
 
+Un calcul par indicateur : des grammes de CO₂e, des litres et des grammes de Sb
+ne s'additionnent pas.
+
 ```
-Impact(usage IA) =
-    Énergie_calcul (kWh)           # mesure (RAPL/NVML) ou modèle analytique
-  × PUE                            # surcoût datacenter : refroidissement, infra
-  × Intensité_carbone (gCO₂e/kWh)  # mix électrique, si possible horaire et local
-  + Impacts_fabrication amortis    # GPU/CPU/RAM/stockage, au prorata du temps d'usage
-  + Eau (L)                        # refroidissement datacenter + eau du mix électrique
+Énergie (kWh)   = Énergie_calcul × PUE
+
+Carbone (gCO₂e) = Énergie × Intensité_carbone
+                + Fabrication_GWP × Part_amortie
+
+Eau (L)         = Énergie_calcul × WUE
+                + Énergie × Intensité_eau_électricité
+                + Fabrication_eau × Part_amortie
+
+ADPe (gSbe)     = Énergie × Facteur_ADPe_électricité
+                + Fabrication_ADPe × Part_amortie
 ```
+
+| Terme | Unité | Définition |
+|---|---|---|
+| Énergie_calcul | kWh | Énergie des équipements informatiques : mesure (RAPL/NVML) ou modèle analytique |
+| PUE | sans unité | Surcoût du datacenter : refroidissement, infrastructure |
+| Intensité_carbone | gCO₂e/kWh | Mix électrique, si possible horaire et local |
+| WUE | L/kWh | Eau du refroidissement sur site, rapportée à l'énergie informatique |
+| Intensité_eau_électricité | L/kWh | Eau consommée hors site pour produire l'électricité |
+| Facteur_ADPe_électricité | gSbe/kWh | Ressources abiotiques mobilisées pour produire l'électricité |
+| Fabrication_* | gCO₂e, L ou gSbe | Impact de fabrication des GPU, CPU, RAM et stockage |
+| Part_amortie | sans unité | Temps d'usage ÷ durée de vie, × part du matériel réservée au calcul |
 
 Sept points de vigilance, avec les sections qui les documentent :
 
@@ -427,10 +445,10 @@ Scope 3 varie d'un opérateur à l'autre.
 |---|---|---|
 | **IA4Dev 2025** | Conférence francophone sur l'IA durable, avec des retours d'expérience et des ateliers pratiques. | [ia4dev-2025.sciencesconf.org](https://ia4dev-2025.sciencesconf.org/resource/page/id/1) |
 | **MOOC Fun-MOOC : IA et Société** | Cours en ligne ouvert sur les enjeux sociétaux et environnementaux de l'IA, accessible à tous. | [fun-mooc.fr/IA-et-société](https://www.fun-mooc.fr/fr/cours/intelligence-artificielle-et-societe/) |
-| **MOOC INR : IA responsable** | Formation en ligne sur l'IA responsable, abordant les aspects environnementaux et éthiques. | [institut-numerique-responsable.fr](https://institut-numerique-responsable.fr/) |
+| **MOOC INR : IA responsable** | Formation en ligne sur l'IA responsable, abordant les aspects environnementaux et éthiques. | [academie-nr.org](https://www.academie-nr.org/mooc-ia) |
 | **Canal U : Formation ENVOL** | Formation vidéo sur l'IA en aide au développement, incluant des modules sur l'impact environnemental. | [canal-u.tv/ENVOl](https://www.canal-u.tv/chaines/devlog/formation-envol-l-intelligence-artificielle-en-aide-au-developpement) |
 | **RAG'AR'ENN** | Réseau breton pour une IA responsable, ressources et événements locaux. | [ragarenn.eskemm-numerique.fr](https://ragarenn.eskemm-numerique.fr/index.html) |
-| **Emmy, plateforme vidéo CNRS** | Chaîne dédiée aux conférences et formation sur l'IA et l'environnement. | [emmy.cnrs.fr](https://emmy.cnrs.fr/) |
+| **Emmy, plateforme vidéo CNRS** | Conférences et formations sur l'IA et l'environnement. Accès réservé : authentification CNRS (Janus). | [emmy.cnrs.fr](https://emmy.cnrs.fr/) |
 
 ### D.7 Veille et analyse prospective
 
@@ -447,7 +465,7 @@ Scope 3 varie d'un opérateur à l'autre.
 
 | Source | Ce qu'on y trouve | Accès |
 |---|---|---|
-| **ANSSI : Assistants de programmation IA** | Recommandations de sécurité pour les outils d'IA générative, bonnes pratiques et risques. | [cyber.gouv.fr/assistants-IA](https://cyber.gouv.fr/actualites/lanssi-et-le-bsi-publient-leurs-recommandations-de-securite-concernant-les-assistants-de-programmationbasés-sur-lia/) |
+| **ANSSI : Assistants de programmation IA** | Recommandations de sécurité pour les outils d'IA générative, bonnes pratiques et risques. | [cyber.gouv.fr/assistants-IA](https://cyber.gouv.fr/actualites/lanssi-et-le-bsi-publient-leurs-recommandations-de-securite-concernant-les-assistants-de-programmation-bases-sur-lia/) |
 | **ANSSI : Systèmes d'IA générative** | Cadre de sécurité pour les systèmes d'IA, incluant l'évaluation des risques environnementaux. | [cyber.gouv.fr/recommandations-IA](https://cyber.gouv.fr/publications/recommandations-de-securite-pour-un-systeme-dia-generative) |
 | **CNIL : IA et RGPD** | Recommandations pour une innovation responsable, incluant la dimension environnementale. | [cnil.fr/IA-RGPD](https://www.cnil.fr/fr/ia-et-rgpd-la-cnil-publie-ses-nouvelles-recommandations-pour-accompagner-une-innovation-responsable) |
 | **Ministère de l'Économie** | Guide RAG v4 interactif sur l'IA générative, incluant les aspects de durabilité. | [entreprises.gouv.fr/guide-RAG](https://www.entreprises.gouv.fr/files/files/Publications/2024/Guides/20241127-bro-guide-ragv4-interactif.pdf) |
