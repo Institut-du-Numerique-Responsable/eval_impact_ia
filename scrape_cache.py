@@ -146,8 +146,9 @@ def cached_request(source: str, ttl: int = DEFAULT_CACHE_TTL,
             # Exécuter la fonction
             result = func(*args, **kwargs)
             
-            # Stocker en cache
-            cache_response(source, query_hash, result, ttl, cache_dir)
+            # Un résultat vide peut venir d'une erreur réseau : ne pas le figer
+            if result:
+                cache_response(source, query_hash, result, ttl, cache_dir)
             
             return result
         return wrapper

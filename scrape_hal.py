@@ -31,7 +31,8 @@ from urllib.parse import quote
 
 import requests
 
-from scrape_cache import cached_request, clear_cache, get_cache_stats
+from scrape_cache import (cache_response, clear_cache, generate_hash,
+                          get_cache_stats, get_cached)
 
 API = "https://api.archives-ouvertes.fr/search/"
 HEADERS = {"User-Agent": "eval-CO2-IA-inventory/1.0 (+recherche empreinte IA)"}
@@ -155,11 +156,11 @@ def chercher(query: str, rows: int, from_year: int, delay: float, use_cache: boo
         params += f"&fq=producedDateY_i:[{from_year}%20TO%20*]"
     
     # Générer un hash pour la requête
-    query_hash = cached_request.generate_hash(query, rows, from_year)
+    query_hash = generate_hash(query, rows, from_year)
     
     # Vérifier si la requête est en cache
     if use_cache:
-        cached = cached_request.get_cached("hal", query_hash)
+        cached = get_cached("hal", query_hash)
         if cached is not None:
             print(f"  ✓ Cache trouvé pour la requête: {query[:50]}...", file=sys.stderr)
             return cached
@@ -179,7 +180,7 @@ def chercher(query: str, rows: int, from_year: int, delay: float, use_cache: boo
     
     # Stocker en cache
     if use_cache and result:
-        cached_request.cache_response("hal", query_hash, result)
+        cache_response("hal", query_hash, result)
     
     return result
 

@@ -40,7 +40,8 @@ from urllib.parse import quote
 
 import requests
 
-from scrape_cache import cached_request, clear_cache, get_cache_stats
+from scrape_cache import (cache_response, clear_cache, generate_hash,
+                          get_cache_stats, get_cached)
 
 HEADERS = {"User-Agent": "eval-CO2-IA-inventory/1.0 (+recherche outils empreinte IA)"}
 
@@ -178,11 +179,11 @@ def chercher(instance: str, query: str, delay: float, token: str | None, use_cac
            f"&simple=false")
     
     # Générer un hash pour la requête
-    query_hash = cached_request.generate_hash(instance, query, token)
+    query_hash = generate_hash(instance, query, token)
     
     # Vérifier si la requête est en cache
     if use_cache:
-        cached = cached_request.get_cached("gitlab", query_hash)
+        cached = get_cached("gitlab", query_hash)
         if cached is not None:
             print(f"  ✓ Cache trouvé pour {instance} [{query[:30]}...]", file=sys.stderr)
             return cached
@@ -209,7 +210,7 @@ def chercher(instance: str, query: str, delay: float, token: str | None, use_cac
     
     # Stocker en cache
     if use_cache and result:
-        cached_request.cache_response("gitlab", query_hash, result)
+        cache_response("gitlab", query_hash, result)
     
     return result
 

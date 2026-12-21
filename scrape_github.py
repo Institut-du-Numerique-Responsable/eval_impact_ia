@@ -33,7 +33,8 @@ from pathlib import Path
 
 import requests
 
-from scrape_cache import cached_request, clear_cache, get_cache_stats
+from scrape_cache import (cache_response, clear_cache, generate_hash,
+                          get_cache_stats, get_cached)
 
 API = "https://api.github.com/search/repositories"
 
@@ -194,11 +195,11 @@ def chercher(query: str, pages: int, delay: float, tok: str | None,
         q += f" stars:>={min_stars}"
     
     # Générer un hash pour la requête complète
-    query_hash = cached_request.generate_hash(query, tok, min_stars, pages)
+    query_hash = generate_hash(query, tok, min_stars, pages)
     
     # Vérifier si toute la requête est en cache
     if use_cache:
-        cached = cached_request.get_cached("github", query_hash)
+        cached = get_cached("github", query_hash)
         if cached is not None:
             print(f"  ✓ Cache trouvé pour la requête: {query[:50]}...", file=sys.stderr)
             return cached
@@ -214,7 +215,7 @@ def chercher(query: str, pages: int, delay: float, tok: str | None,
     
     # Stocker en cache
     if use_cache and out:
-        cached_request.cache_response("github", query_hash, out)
+        cache_response("github", query_hash, out)
     
     return out
 
