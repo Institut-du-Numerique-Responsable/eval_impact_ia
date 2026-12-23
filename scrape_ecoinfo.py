@@ -41,9 +41,6 @@ from scrape_cache import cached_request, clear_cache, get_cache_stats
 API = "https://ecoinfo.cnrs.fr/wp-json/wp/v2"
 HEADERS = {"User-Agent": "eval-CO2-IA-inventory/1.0 (+recherche outils empreinte IA)"}
 
-# Désactiver la vérification SSL par défaut (certificat du site pose problème)
-VERIFY_SSL = False
-
 # Catégories pertinentes (noms -> IDs)
 CATEGORIES = {
     "ia": 205,           # Intelligence Artificielle (IA)
@@ -158,7 +155,7 @@ def _fetch_posts(categories: list[int], per_page: int = 100, page: int = 1) -> l
     url = f"{API}/posts?categories={cats_str}&per_page={per_page}&page={page}"
     
     try:
-        r = requests.get(url, headers=HEADERS, timeout=30, verify=VERIFY_SSL)
+        r = requests.get(url, headers=HEADERS, timeout=30)
         if r.status_code == 200:
             return r.json()
         print(f"  ! HTTP {r.status_code} pour {url}", file=sys.stderr)
@@ -174,7 +171,7 @@ def _fetch_pages(per_page: int = 100, page: int = 1) -> list[dict]:
     url = f"{API}/pages?per_page={per_page}&page={page}"
     
     try:
-        r = requests.get(url, headers=HEADERS, timeout=30, verify=VERIFY_SSL)
+        r = requests.get(url, headers=HEADERS, timeout=30)
         if r.status_code == 200:
             return r.json()
         print(f"  ! HTTP {r.status_code} pour {url}", file=sys.stderr)

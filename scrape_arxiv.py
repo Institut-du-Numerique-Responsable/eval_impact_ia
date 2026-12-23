@@ -36,7 +36,8 @@ from urllib.parse import quote
 
 import requests
 
-from scrape_cache import cached_request, clear_cache, get_cache_stats
+from scrape_cache import (cache_response, clear_cache, generate_hash,
+                          get_cache_stats, get_cached)
 
 API = "https://export.arxiv.org/api/query"
 HEADERS = {"User-Agent": "eval-CO2-IA-inventory/1.0 (+recherche empreinte IA)"}
@@ -216,11 +217,11 @@ def chercher(query: str, maxres: int, pages: int, delay: float, use_cache: bool 
     out: list[dict] = []
     
     # Générer un hash pour la requête complète (sans la page)
-    query_hash = cached_request.generate_hash(query, maxres, cats)
+    query_hash = generate_hash(query, maxres, pages, cats)
     
     # Vérifier si toute la requête est en cache
     if use_cache:
-        cached = cached_request.get_cached("arxiv", query_hash)
+        cached = get_cached("arxiv", query_hash)
         if cached is not None:
             print(f"  ✓ Cache trouvé pour la requête: {query[:50]}...", file=sys.stderr)
             return cached
@@ -236,7 +237,7 @@ def chercher(query: str, maxres: int, pages: int, delay: float, use_cache: bool 
     
     # Stocker en cache
     if use_cache and out:
-        cached_request.cache_response("arxiv", query_hash, out)
+        cache_response("arxiv", query_hash, out)
     
     return out
 

@@ -15,8 +15,9 @@ Dernier passage : 2026-09-05.
 | **HAL** | API Solr `api.archives-ouvertes.fr` | 14 | 556 publications | `output/hal_publications.{csv,json,md}` |
 | **arXiv** | API Atom `export.arxiv.org` | 18 | 1737 publications | `output/arxiv_publications.{csv,json,md}` |
 
-Sur ces 4277 entrées, le README en retient 56 en partie A et
-63 en partie B. Le reste sert de réserve : les fichiers `output/` portent pour
+Le README présente 60 références en partie A et 92 ressources en partie B (67
+logicielles, 25 pages EcoInfo), ajouts manuels compris (voir partie 2). Le reste
+de ces 4277 entrées sert de réserve : les fichiers `output/` portent pour
 chaque ligne un score, les axes d'impact détectés (`carbone`, `energie`, `eau`,
 `acv`, `mesure`), un indicateur `ia` et les requêtes qui l'ont fait remonter.
 

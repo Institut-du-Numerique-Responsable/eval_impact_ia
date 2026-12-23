@@ -10,7 +10,17 @@ Usage:
 
 from __future__ import annotations
 
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
+
+import scrape_arxiv
+import scrape_cache
+import scrape_github
+import scrape_gitlab
+import scrape_hal
+import verify_links
 from scrape_arxiv import evaluer as arxiv_evaluer, AXES as ARXIV_AXES, IA_TERMS as ARXIV_IA_TERMS, NOISE as ARXIV_NOISE
 from scrape_github import evaluer as github_evaluer, AXES as GITHUB_AXES, IA_TERMS as GITHUB_IA_TERMS, NOISE as GITHUB_NOISE
 from scrape_gitlab import evaluer as gitlab_evaluer, AXES as GITLAB_AXES, IA_TERMS as GITLAB_IA_TERMS, NOISE as GITLAB_NOISE
@@ -208,6 +218,64 @@ class TestConsistency(unittest.TestCase):
                 self.assertIn("energie", axes_dict)
                 self.assertIn("eau", axes_dict)
                 self.assertIn("acv", axes_dict)
+
+
+class TestChercher(unittest.TestCase):
+    """La collecte doit fonctionner de bout en bout, sans réseau, cache compris."""
+
+    ARXIV_XML = (
+        "<entry><id>http://arxiv.org/abs/1907.10597v3</id><title>Green AI</title>"
+        "<name>R. Schwartz</name><published>2019-07-22</published>"
+        "<summary>Energy</summary></entry>"
+    )
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        p = mock.patch.object(scrape_cache, "DEFAULT_CACHE_DIR", Path(tmp.name))
+        p.start()
+        self.addCleanup(p.stop)
+
+    def _deux_appels(self, chercher, json_data=None, text="") -> None:
+        reponse = mock.Mock(status_code=200, text=text)
+        reponse.json.return_value = json_data
+        with mock.patch("requests.get", return_value=reponse) as get:
+            premier = chercher()
+            second = chercher()
+        self.assertEqual(len(premier), 1)
+        self.assertEqual(premier, second)
+        self.assertEqual(get.call_count, 1, "Le second appel doit venir du cache")
+
+    def test_arxiv(self) -> None:
+        self._deux_appels(lambda: scrape_arxiv.chercher("q", 10, 1, 0), text=self.ARXIV_XML)
+
+    def test_github(self) -> None:
+        self._deux_appels(lambda: scrape_github.chercher("q", 1, 0, None, 0),
+                          {"items": [{"name": "x"}]})
+
+    def test_gitlab(self) -> None:
+        self._deux_appels(lambda: scrape_gitlab.chercher("gitlab.com", "q", 0, None),
+                          [{"name": "x"}])
+
+    def test_hal(self) -> None:
+        self._deux_appels(lambda: scrape_hal.chercher("q", 10, 2015, 0),
+                          {"response": {"docs": [{"halId_s": "x"}]}})
+
+
+class TestVerifyLinks(unittest.TestCase):
+    """Tests pour verify_links.py"""
+
+    def test_domaine_bloquant_interroge(self) -> None:
+        """Un lien mort chez un éditeur connu pour bloquer doit être détecté."""
+        with mock.patch("requests.head", return_value=mock.Mock(status_code=404)), \
+             mock.patch("requests.get", return_value=mock.Mock(status_code=404)):
+            self.assertEqual(verify_links.verifier_lien("https://www.mdpi.com/x")[1], 404)
+
+    def test_titres_proches(self) -> None:
+        self.assertTrue(verify_links.titres_proches("Green AI", "Green AI: a longer subtitle here"))
+        self.assertFalse(verify_links.titres_proches(
+            "Sustainable AI: Balancing Innovation and Environmental Impact",
+            "Prompt engineering and framework: implementation to increase code reliability"))
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "eval_impact_ia",
   "headline": "Calculateur d'impact environnemental de l'IA générative",
-  "description": "Base de ressources et d'outils open source pour calculer l'impact environnemental de l'IA : carbone (gCO₂e), énergie (kWh), eau (L) et épuisement des ressources abiotiques (ADPe). 79 publications scientifiques + 87 outils logiciels.",
+  "description": "Base de ressources et d'outils open source pour calculer l'impact environnemental de l'IA : carbone (gCO₂e), énergie (kWh), eau (L) et épuisement des ressources abiotiques (ADPe). 60 références documentaires + 67 ressources logicielles + 25 pages EcoInfo.",
   "keywords": [
     "artificial intelligence",
     "generative AI",
@@ -77,13 +77,13 @@
     {
       "@type": "CreativeWork",
       "name": "Références documentaires",
-      "description": "79 publications HAL et arXiv sur la méthodologie ACV, l'énergie d'entraînement/inférence, l'infrastructure, le cadrage politique et la restitution pédagogique.",
+      "description": "60 références (HAL, arXiv, revues, rapports) sur la méthodologie ACV, l'énergie d'entraînement/inférence, l'infrastructure, le cadrage politique et la restitution pédagogique.",
       "url": "https://github.com/Institut-du-Numerique-Responsable/eval_impact_ia#a-r%C3%A9f%C3%A9rences-documentaires"
     },
     {
       "@type": "CreativeWork",
       "name": "Ressources logicielles",
-      "description": "87 dépôts GitHub/GitLab/Hugging Face classés par rôle : estimation d'impact, mesure électrique, ACV matérielle, conversion carbone, normalisation, CI/CD, mesure côté service, communs.",
+      "description": "67 ressources logicielles et 25 pages EcoInfo classées par rôle : estimation d'impact, mesure électrique, ACV matérielle, conversion carbone, normalisation, CI/CD, mesure côté service, communs.",
       "url": "https://github.com/Institut-du-Numerique-Responsable/eval_impact_ia#b-ressources-logicielles"
     },
     {
