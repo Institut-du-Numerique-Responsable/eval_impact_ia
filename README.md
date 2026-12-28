@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+🇬🇧 [English version](README.en.md)
+
 # base de ressources & de documents pour un calculateur d'impact environnemental de l'IA
 
 [![Licence CC0 1.0](https://img.shields.io/badge/licence-CC0_1.0-6a9955?style=flat-square)](LICENSE)
