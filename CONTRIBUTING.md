@@ -1,6 +1,6 @@
 # Contribuer à eval_impact_ia
 
-Merci de vouloir contribuer à ce projet ! Ce dépôt est une **ressource collaborative** maintenue par l**[Institut du Numérique Responsable](https://institutnr.org) pour rassembler les meilleures pratiques et outils autour du calcul de l'impact environnemental de l'IA.
+Merci de vouloir contribuer à ce projet ! Ce dépôt est une **ressource collaborative** maintenue par l'**[Institut du Numérique Responsable](https://institutnr.org)** pour rassembler les meilleures pratiques et outils autour du calcul de l'impact environnemental de l'IA.
 
 ---
 
@@ -94,10 +94,22 @@ Vous pouvez :
 
 ---
 
+## Usage de l'IA
+
+Vous avez utilisé un outil d'IA pour préparer une issue, une pull request ou une analyse (audit, rapport, résultat de scan) ? Indiquez dans la description :
+
+- l'outil et le modèle, avec sa version, par exemple « Claude Code, Claude Opus 5.6 » ou « Ollama, qwen3-coder 30B » ;
+- son rôle : recherche, rédaction, code, traduction ou analyse ;
+- ce que vous avez relu ou testé vous-même.
+
+Sans IA, écrivez « aucune ». Vous restez responsable du contenu que vous proposez. Citez l'outil dans la description, sans l'ajouter comme auteur ou coauteur des commits.
+
+---
+
 ## 📋 Processus de revue
 
 1. **Vous soumettez** une PR ou une Issue
-2. **Un maintaineur** (membre de l'INR) examine votre contribution sous 48h
+2. **Un mainteneur** (membre de l'INR) examine votre contribution sous 48h
 3. **Feedback** : Demande de modifications si nécessaire
 4. **Merge** : Une fois validée, votre contribution est intégrée !
 
