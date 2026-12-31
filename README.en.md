@@ -327,12 +327,12 @@ One calculation per indicator: grams of CO₂e, liters and grams of Sb
 cannot be added together.
 
 ```
-Energy (kWh)   = Compute_energy × PUE
+Energy (kWh)    = Compute_energy × PUE
 
-Carbon (gCO₂e) = Energy × Carbon_intensity
+Carbon (gCO₂e)  = Energy × Carbon_intensity
                 + Manufacturing_GWP × Amortized_share
 
-Water (L)         = Compute_energy × WUE
+Water (L)       = Compute_energy × WUE
                 + Energy × Electricity_water_intensity
                 + Manufacturing_water × Amortized_share
 
